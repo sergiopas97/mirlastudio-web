@@ -23,7 +23,7 @@ Web de una página en HTML estático, sin compilación. Se publica con GitHub Pa
 
 ## Reglas que no se rompen
 - **Sin precios** en la web: cada servicio lleva "Pedir presupuesto". La oferta de fundador se muestra solo como "25 %" (5 plazas hasta el 13/12/2026).
-- **Sin teléfono ni WhatsApp**: el móvil es personal. Contacto público: hola@mirlastudio.es e Instagram @mirlastudio.es.
+- **Teléfono del estudio: +34 613 135 466** (también WhatsApp). Se publica en contacto, pie y JSON-LD (`telephone`). El 633 396 109 es el móvil personal de Sergio: nunca publicarlo. Contacto público: hola@mirlastudio.es, teléfono del estudio e Instagram @mirlastudio.es.
 - **No inventar clientes, trabajos, reseñas ni cifras.** No mencionar SG Ingenieros.
 - Mensaje: "webs de todo tipo"; las reservas online son solo un ejemplo más.
 - Contacto: formulario con Web3Forms (envía a hola@mirlastudio.es; la access key es pública), más email e Instagram. Clientes fundadores: sin pedir reseña ni permiso a cambio del descuento.
