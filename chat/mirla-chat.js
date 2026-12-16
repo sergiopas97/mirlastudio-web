@@ -48,7 +48,25 @@
     ".mc-aviso{margin:0;padding:0 14px 10px;font-size:.7rem;line-height:1.4;color:var(--mc-ink2);background:var(--mc-card)}" +
     ".mc-aviso a{color:inherit}" +
     "@media (max-width:520px){.mc-panel{position:fixed;left:8px;right:8px;bottom:8px;width:auto;height:calc(100dvh - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px)}.mc.abierto .mc-btn{visibility:hidden}}" +
-    (reducido ? ".mc-panel,.mc-btn{transition:none!important}.mc-escribiendo i{animation:none}" : "");
+    ".mc-teaser{position:absolute;right:0;bottom:74px;width:max-content;max-width:min(270px,calc(100vw - 32px));background:var(--mc-card);color:var(--mc-ink);border:1px solid var(--mc-line);border-radius:16px 16px 4px 16px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:12px 34px 12px 14px;cursor:pointer;opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;pointer-events:none;visibility:hidden;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s}" +
+    ".mc-teaser.ver{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}" +
+    ".mc-teaser b{display:block;font:600 .98rem/1.25 var(--f-display,Georgia,serif);margin-bottom:2px}" +
+    ".mc-teaser span{display:block;font-size:.84rem;line-height:1.4;color:var(--mc-ink2)}" +
+    ".mc-teaser-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:none;color:var(--mc-ink2);font:400 18px/1 sans-serif;cursor:pointer}" +
+    ".mc-teaser-x:hover{background:var(--mc-paper2)}" +
+    ".mc.abierto .mc-teaser{display:none}" +
+    ".mc-btn::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--mc-pico);opacity:0;pointer-events:none}" +
+    ".mc-btn{position:relative}" +
+    ".mc.saluda .mc-btn{animation:mc-saludo 1.1s cubic-bezier(.16,1,.3,1) 2}" +
+    ".mc.saluda .mc-btn::after{animation:mc-onda 1.1s ease-out 2}" +
+    "@keyframes mc-saludo{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.06)}40%{transform:rotate(10deg) scale(1.06)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}" +
+    ".mc-ave{position:absolute;right:0;bottom:12px;width:64px;height:40px;pointer-events:none;opacity:0;z-index:1;color:var(--mc-ink)}" +
+    ".mc-ave svg{display:block;width:100%;height:100%;overflow:visible}" +
+    ".mc-ave .ala{transform-origin:30px 21px;animation:mc-aleteo .22s ease-in-out infinite alternate}" +
+    ".mc-ave .ala2{animation-delay:-.11s;opacity:.55}" +
+    "@keyframes mc-aleteo{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}" +
+    "@keyframes mc-onda{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}" +
+    (reducido ? ".mc-ave{display:none}.mc-panel,.mc-btn,.mc-teaser{transition:none!important}.mc-escribiendo i{animation:none}.mc.saluda .mc-btn,.mc.saluda .mc-btn::after{animation:none}" : "");
 
   var estilo = document.createElement("style");
   estilo.textContent = css;
@@ -67,6 +85,8 @@
       '<button type="submit">Enviar</button></form>' +
       '<p class="mc-aviso">Respuestas generadas con IA a partir de la información de esta web; pueden contener errores. No compartas datos personales aquí. Más en <a href="/aviso-legal.html#datos">privacidad</a>.</p>' +
     '</div>' +
+    '<div class="mc-ave" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="ala ala2" fill="currentColor" d="M27 21 C22 10 14 4 3 3 C11 10 16 17 24 24 Z"/><ellipse cx="31" cy="24" rx="12" ry="6.5" fill="currentColor"/><path d="M20 23 L8 20 L11 26 Z" fill="currentColor"/><circle cx="43" cy="20" r="5.5" fill="currentColor"/><circle cx="44.6" cy="18.8" r="1.1" fill="var(--mc-paper)"/><path d="M48 19 L55 21 L48 22.5 Z" fill="var(--mc-pico)"/><path class="ala" fill="currentColor" d="M33 21 C30 9 24 2 13 0 C19 8 22 16 28 24 Z"/></svg></div>' +
+    '<div class="mc-teaser" role="status"><button type="button" class="mc-teaser-x" aria-label="Cerrar aviso">×</button><b>¿Tienes dudas sobre tu web?</b><span>Pregúntanos aquí. Te respondemos al momento.</span></div>' +
     '<button type="button" class="mc-btn" aria-controls="mc-panel" aria-expanded="false" aria-label="Abrir chat con Mirla Studio"><img src="' + icono + '" alt=""><span class="mc-x" aria-hidden="true">×</span></button>';
   document.body.appendChild(raiz);
 
@@ -184,4 +204,41 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value; input.value = ""; input.style.height = ""; preguntar(t); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); } });
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 110) + "px"; });
+
+  // Aviso de bienvenida: sale una vez por visita, a los pocos segundos, y se va solo.
+  var teaser = raiz.querySelector(".mc-teaser");
+  var CLAVE_AVISO = "mirla-chat-aviso";
+  var visto = false;
+  try { visto = sessionStorage.getItem(CLAVE_AVISO) === "1"; } catch (e) {}
+  function ocultarAviso() { teaser.classList.remove("ver"); raiz.classList.remove("saluda"); }
+  teaser.addEventListener("click", function (e) {
+    if (e.target.closest(".mc-teaser-x")) { e.stopPropagation(); ocultarAviso(); btn.focus(); return; }
+    ocultarAviso(); abrir(true);
+  });
+  btn.addEventListener("click", ocultarAviso);
+  // Un mirlo llega volando hasta la burbuja y se posa en ella.
+  function llegaVolando(alTerminar) {
+    var ave = raiz.querySelector(".mc-ave");
+    if (reducido || !ave.animate) { alTerminar(); return; }
+    var dx = -Math.min(window.innerWidth * 0.6, 720), dy = -Math.min(window.innerHeight * 0.55, 420);
+    var vuelo = ave.animate([
+      { transform: "translate(" + dx + "px," + dy + "px) rotate(-8deg) scale(1.15)", opacity: 0 },
+      { transform: "translate(" + dx * 0.82 + "px," + dy * 0.8 + "px) rotate(-4deg) scale(1.15)", opacity: 1, offset: 0.12 },
+      { transform: "translate(" + dx * 0.4 + "px," + dy * 0.18 + "px) rotate(6deg) scale(1.05)", opacity: 1, offset: 0.6 },
+      { transform: "translate(-6px,-34px) rotate(14deg) scale(.95)", opacity: 1, offset: 0.9 },
+      { transform: "translate(0,-6px) rotate(0deg) scale(.6)", opacity: 0 }
+    ], { duration: 2600, easing: "cubic-bezier(.33,0,.2,1)" });
+    vuelo.onfinish = alTerminar;
+  }
+  if (!visto && !mensajes.length) {
+    setTimeout(function () {
+      if (raiz.classList.contains("abierto")) return;
+      try { sessionStorage.setItem(CLAVE_AVISO, "1"); } catch (e) {}
+      llegaVolando(function () {
+        raiz.classList.add("saluda");
+        teaser.classList.add("ver");
+        setTimeout(ocultarAviso, 12000);
+      });
+    }, 3500);
+  }
 })();
