@@ -21,3 +21,11 @@ ORIGENES = "https://mirlastudio.es,https://www.mirlastudio.es"
 name = "LIMITADOR"
 namespace_id = "1001"
 simple = { limit = 10, period = 60 }
+
+# Registros del Worker en el panel de Cloudflare (Observability → Logs).
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
