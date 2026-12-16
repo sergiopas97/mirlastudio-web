@@ -4,7 +4,7 @@
    Mientras esté vacío, la burbuja no aparece. */
 (function () {
   "use strict";
-  var ENDPOINT = "";
+  var ENDPOINT = "https://mirla-chat.sergio041997.workers.dev";
   if (!ENDPOINT) return;
 
   var CLAVE = "mirla-chat";

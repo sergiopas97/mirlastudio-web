@@ -2,6 +2,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 
 export async function responderConAnthropic({ env, instrucciones, mensajes }) {
+  if (!env.ANTHROPIC_API_KEY) {
+    throw new Error("Falta el secreto ANTHROPIC_API_KEY en el Worker (Settings → Variables and Secrets, no en Build)");
+  }
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 30_000 });
 
   const respuesta = await client.messages.create({
