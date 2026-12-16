@@ -45,7 +45,7 @@ En `chat/mirla-chat.js` pon la dirección del paso 2.5 en `var ENDPOINT = "";` y
 ## Coste y protección
 
 - Modelo: `claude-haiku-5-5` (el más barato de Claude) con razonamiento bajo y respuestas cortas. Cada pregunta cuesta una fracción de céntimo.
-- Solo acepta peticiones desde mirlastudio.es, recorta mensajes largos y limita a 20 mensajes por minuto por visitante. El tope real es el límite de gasto del paso 1.3.
+- Solo acepta peticiones desde mirlastudio.es, recorta mensajes largos y limita a 10 mensajes por minuto por visitante. El tope real es el límite de gasto del paso 1.3.
 - Cloudflare Workers gratis cubre 100.000 peticiones al día.
 
 ## Cambiar a OpenAI

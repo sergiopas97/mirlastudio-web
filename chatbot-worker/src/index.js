@@ -75,6 +75,10 @@ export default {
       }
     }
 
+    if (Number(request.headers.get("content-length") || 0) > 40_000) {
+      return json({ error: "Petición demasiado grande" }, 413, cors);
+    }
+
     let cuerpo;
     try {
       cuerpo = await request.json();

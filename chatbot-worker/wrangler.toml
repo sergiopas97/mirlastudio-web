@@ -15,9 +15,9 @@ MODELO_OPENAI = "gpt-4.1-mini"
 # Webs que pueden usar el chat (separadas por comas).
 ORIGENES = "https://mirlastudio.es,https://www.mirlastudio.es"
 
-# Límite por visitante: 20 mensajes por minuto. Frena abusos; el tope de gasto
+# Límite por visitante: 10 mensajes por minuto. Frena abusos; el tope de gasto
 # real se pone en la consola de Anthropic.
 [[ratelimits]]
 name = "LIMITADOR"
 namespace_id = "1001"
-simple = { limit = 20, period = 60 }
+simple = { limit = 10, period = 60 }
