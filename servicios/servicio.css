@@ -244,6 +244,12 @@ section{scroll-margin-top:84px}
 .svc-hero{position:relative; padding-block:clamp(48px,8vw,96px) clamp(32px,5vw,56px)}
 .svc-hero .hero-title{font-size:clamp(2.6rem,8.4vw,7rem)}
 .svc-hero .hero-facts dd{font-size:clamp(1.05rem,2vw,1.45rem)}
+/* Contacto: 4 datos en rejilla 2x2 con bordes coherentes */
+.hero-facts.contact-facts{grid-template-columns:repeat(2,minmax(0,1fr)); border-top:0}
+.contact-facts > div, .contact-facts > div + div{padding:1.1rem 1rem 1.1rem 0; border-left:0; border-top:1px solid var(--line)}
+.contact-facts > div:nth-child(even){padding-left:1.25rem; border-left:1px solid var(--line)}
+.contact-facts dd{font-size:clamp(1.05rem,2vw,1.45rem); overflow-wrap:anywhere}
+@media (max-width: 640px){ .hero-facts.contact-facts{grid-template-columns:1fr} .contact-facts > div:nth-child(even){padding-left:0; border-left:0} }
 @media (max-width: 640px){ .svc-hero .hero-facts{grid-template-columns:1fr} .svc-hero .hero-facts > div + div{padding-left:0; border-left:0; border-top:1px solid var(--line); padding-top:.9rem; margin-top:.9rem} .svc-hero .hero-facts > div{padding-right:0} }
 
 .svc-sec{padding-block:clamp(56px,8vw,104px); border-top:1px solid var(--line)}
