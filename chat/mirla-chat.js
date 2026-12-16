@@ -48,7 +48,23 @@
     ".mc-aviso{margin:0;padding:0 14px 10px;font-size:.7rem;line-height:1.4;color:var(--mc-ink2);background:var(--mc-card)}" +
     ".mc-aviso a{color:inherit}" +
     "@media (max-width:520px){.mc-panel{position:fixed;left:8px;right:8px;bottom:8px;width:auto;height:calc(100dvh - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px)}.mc.abierto .mc-btn{visibility:hidden}}" +
-    (reducido ? ".mc-panel,.mc-btn{transition:none!important}.mc-escribiendo i{animation:none}" : "");
+    ".mc-teaser{position:absolute;right:0;bottom:102px;width:max-content;max-width:min(270px,calc(100vw - 32px));background:var(--mc-card);color:var(--mc-ink);border:1px solid var(--mc-line);border-radius:16px 16px 4px 16px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:12px 34px 12px 14px;cursor:pointer;opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;pointer-events:none;visibility:hidden;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s}" +
+    ".mc-teaser.ver{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}" +
+    ".mc-teaser b{display:block;font:600 .98rem/1.25 var(--f-display,Georgia,serif);margin-bottom:2px}" +
+    ".mc-teaser span{display:block;font-size:.84rem;line-height:1.4;color:var(--mc-ink2)}" +
+    ".mc-teaser-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:none;color:var(--mc-ink2);font:400 18px/1 sans-serif;cursor:pointer}" +
+    ".mc-teaser-x:hover{background:var(--mc-paper2)}" +
+    ".mc.abierto .mc-teaser{display:none}" +
+    ".mc-btn::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--mc-pico);opacity:0;pointer-events:none}" +
+    ".mc-btn{position:relative}" +
+    ".mc.saluda .mc-btn{animation:mc-saludo 1.1s cubic-bezier(.16,1,.3,1) 2}" +
+    ".mc.saluda .mc-btn::after{animation:mc-onda 1.1s ease-out 2}" +
+    "@keyframes mc-saludo{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.06)}40%{transform:rotate(10deg) scale(1.06)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}" +
+    ".mc-ave{position:absolute;right:2px;bottom:52px;width:64px;height:44px;pointer-events:none;opacity:0;z-index:2;color:var(--mc-ink);will-change:transform}" +
+    ".mc-ave svg{display:block;width:100%;height:100%;overflow:visible}" +
+    ".mc-ave .lejos{opacity:.6}.mc-ave .patas{opacity:0;transition:opacity .15s}.mc-ave.posado .patas{opacity:1}" +
+    "@keyframes mc-onda{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}" +
+    (reducido ? ".mc-ave{display:none}.mc-panel,.mc-btn,.mc-teaser{transition:none!important}.mc-escribiendo i{animation:none}.mc.saluda .mc-btn,.mc.saluda .mc-btn::after{animation:none}" : "");
 
   var estilo = document.createElement("style");
   estilo.textContent = css;
@@ -67,6 +83,17 @@
       '<button type="submit">Enviar</button></form>' +
       '<p class="mc-aviso">Respuestas generadas con IA a partir de la información de esta web; pueden contener errores. No compartas datos personales aquí. Más en <a href="/aviso-legal.html#datos">privacidad</a>.</p>' +
     '</div>' +
+    '<div class="mc-ave" aria-hidden="true"><svg viewBox="0 0 64 44"><g class="cuerpo">' +
+      '<path class="ala lejos" fill="currentColor" d=""/>' +
+      '<path fill="currentColor" d="M20 27 L3 31 L5 34 L21 30 Z"/>' +
+      '<path fill="currentColor" d="M18 27 C22 21 32 19 40 20 C44 20 46 22 46 25 C44 30 36 32 26 31 C22 30.5 19 29 18 27 Z"/>' +
+      '<circle cx="45" cy="19.5" r="5.6" fill="currentColor"/>' +
+      '<circle cx="46.8" cy="18.4" r="1" fill="var(--mc-paper)"/>' +
+      '<path d="M49.8 18.2 L57 20 L49.8 21.6 Z" fill="var(--mc-pico)"/>' +
+      '<g class="patas" stroke="var(--mc-pico)" stroke-width="1.3" stroke-linecap="round"><path d="M33 31 L32 37 M37 31 L37.5 37"/></g>' +
+      '<path class="ala cerca" fill="currentColor" d=""/>' +
+    '</g></svg></div>' +
+    '<div class="mc-teaser" role="status"><button type="button" class="mc-teaser-x" aria-label="Cerrar aviso">×</button><b>¿Tienes dudas sobre tu web?</b><span>Pregúntanos aquí. Te respondemos al momento.</span></div>' +
     '<button type="button" class="mc-btn" aria-controls="mc-panel" aria-expanded="false" aria-label="Abrir chat con Mirla Studio"><img src="' + icono + '" alt=""><span class="mc-x" aria-hidden="true">×</span></button>';
   document.body.appendChild(raiz);
 
@@ -184,4 +211,93 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value; input.value = ""; input.style.height = ""; preguntar(t); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); } });
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 110) + "px"; });
+
+  // Aviso de bienvenida: sale una vez por visita, a los pocos segundos, y se va solo.
+  var teaser = raiz.querySelector(".mc-teaser");
+  var CLAVE_AVISO = "mirla-chat-aviso";
+  var visto = false;
+  try { visto = sessionStorage.getItem(CLAVE_AVISO) === "1"; } catch (e) {}
+  function ocultarAviso() { teaser.classList.remove("ver"); raiz.classList.remove("saluda"); if (typeof seVa === "function") seVa(); }
+  teaser.addEventListener("click", function (e) {
+    if (e.target.closest(".mc-teaser-x")) { e.stopPropagation(); ocultarAviso(); btn.focus(); return; }
+    ocultarAviso(); abrir(true);
+  });
+  btn.addEventListener("click", ocultarAviso);
+  // Un mirlo llega volando hasta la burbuja, frena con las alas abiertas y se posa encima.
+  var ave = raiz.querySelector(".mc-ave");
+  var cuerpo = ave.querySelector(".cuerpo");
+  var alaCerca = ave.querySelector(".cerca"), alaLejos = ave.querySelector(".lejos");
+  // Ala vista de lado: hombro fijo, la punta gira con el ángulo (grados; + arriba, - abajo).
+  function ala(angulo, largo, abierta) {
+    var r = angulo * Math.PI / 180, hx = 33, hy = 23;
+    var tx = hx - Math.cos(r) * largo * 0.55 - 6 * (1 - abierta), ty = hy - Math.sin(r) * largo;
+    var mx = hx - 9 - Math.cos(r) * largo * 0.15, my = hy - Math.sin(r) * largo * 0.55;
+    return "M" + hx + " " + hy + " Q" + (mx + 4) + " " + (my - 3) + " " + tx.toFixed(1) + " " + ty.toFixed(1) +
+      " Q" + (mx - 3) + " " + (my + 4) + " " + (hx - 13) + " " + (hy + 3) + " Z";
+  }
+  function pintarAlas(a, abierta) {
+    alaCerca.setAttribute("d", ala(a, 20, abierta));
+    alaLejos.setAttribute("d", ala(a * 0.85 + 6, 16, abierta));
+  }
+  function bezier(p0, p1, p2, p3, t) {
+    var u = 1 - t;
+    return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
+  }
+  function llegaVolando(alTerminar) {
+    if (reducido || !window.requestAnimationFrame) { alTerminar(); return; }
+    var dx = -Math.min(window.innerWidth * 0.62, 760), dy = -Math.min(window.innerHeight * 0.5, 380);
+    var X = [dx, dx * 0.55, dx * 0.12, 0], Y = [dy, dy * 0.15, 46, 0];
+    var DUR = 2900, inicio = null, fase = Math.random() * 6;
+    ave.style.opacity = "1";
+    function paso(ahora) {
+      if (inicio === null) inicio = ahora;
+      var t = Math.min((ahora - inicio) / DUR, 1);
+      // Avanza rápido y frena al final, como al posarse.
+      var k = 1 - Math.pow(1 - t, 2.2);
+      var x = bezier(X[0], X[1], X[2], X[3], k), y = bezier(Y[0], Y[1], Y[2], Y[3], k);
+      var k2 = Math.min(k + 0.01, 1);
+      var ang = Math.atan2(bezier(Y[0], Y[1], Y[2], Y[3], k2) - y, bezier(X[0], X[1], X[2], X[3], k2) - x + 0.0001) * 180 / Math.PI;
+      var inclinacion = Math.max(-25, Math.min(25, ang * 0.6));
+      var s = ahora / 1000, a, abierta = 1;
+      if (t < 0.3) a = 20 + 55 * Math.sin(s * 2 * Math.PI * 7 + fase);           // aleteo
+      else if (t < 0.5) a = 12 + 4 * Math.sin(s * 3);                              // planeo
+      else if (t < 0.78) a = 18 + 52 * Math.sin(s * 2 * Math.PI * 6.5 + fase);      // aleteo
+      else if (t < 0.97) {                                                          // frenada: alas arriba y abiertas, cuerpo erguido
+        a = 62 + 14 * Math.sin(s * 2 * Math.PI * 4);
+        inclinacion = -28 * Math.sin((t - 0.78) / 0.19 * Math.PI / 2);
+      } else {                                                                      // pliega las alas
+        var f = (t - 0.97) / 0.03;
+        a = 62 * (1 - f) - 8 * f; abierta = 1 - f; inclinacion = -28 * (1 - f);
+      }
+      pintarAlas(a, abierta);
+      ave.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + inclinacion.toFixed(1) + "deg)";
+      if (t < 1) { requestAnimationFrame(paso); return; }
+      ave.classList.add("posado");
+      pintarAlas(-8, 0);
+      // Pequeño rebote y movimiento de cola al posarse.
+      if (cuerpo.animate) cuerpo.animate([{ transform: "translateY(0)" }, { transform: "translateY(2px)" }, { transform: "translateY(0)" }], { duration: 260 });
+      alTerminar();
+    }
+    requestAnimationFrame(paso);
+  }
+  function seVa() {
+    if (!ave.classList.contains("posado")) return;
+    ave.classList.remove("posado");
+    if (ave.animate) {
+      ave.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: "translate(40px,-60px) rotate(-20deg)", opacity: 0 }], { duration: 500, easing: "ease-in" })
+        .onfinish = function () { ave.style.opacity = "0"; };
+      pintarAlas(55, 1);
+    } else ave.style.opacity = "0";
+  }
+  if (!visto && !mensajes.length) {
+    setTimeout(function () {
+      if (raiz.classList.contains("abierto")) return;
+      try { sessionStorage.setItem(CLAVE_AVISO, "1"); } catch (e) {}
+      llegaVolando(function () {
+        raiz.classList.add("saluda");
+        teaser.classList.add("ver");
+        setTimeout(ocultarAviso, 12000);
+      });
+    }, 3500);
+  }
 })();
