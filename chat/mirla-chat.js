@@ -9,6 +9,7 @@
 
   var CLAVE = "mirla-chat";
   var BIENVENIDA = "Hola. Somos Mirla Studio. Pregúntanos lo que quieras sobre webs, tiendas online, la ficha de Google o cómo trabajamos.";
+  var MAX_PREGUNTAS = 15; // por visita: el chat es para dudas, no un asistente general
   var SUGERENCIAS = ["¿Qué servicios hacéis?", "¿Cómo pido presupuesto?", "¿Trabajáis fuera de Murcia?"];
   var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -130,6 +131,11 @@
   function preguntar(texto) {
     texto = (texto || "").trim();
     if (!texto || ocupado) return;
+    var hechas = mensajes.filter(function (m) { return m.role === "user"; }).length;
+    if (hechas >= MAX_PREGUNTAS) {
+      pintar("assistant", "Para seguir hablando de tu caso, escríbenos a hola@mirlastudio.es, por WhatsApp al 613 135 466 o con el formulario: https://mirlastudio.es/contacto/");
+      return;
+    }
     ocupado = true;
     enviar.disabled = true;
     var sug = log.querySelector(".mc-sug");
