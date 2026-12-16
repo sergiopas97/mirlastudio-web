@@ -2,6 +2,7 @@
 // y existe el secreto OPENAI_API_KEY. Mismas instrucciones y mismo formato de mensajes.
 
 export async function responderConOpenAI({ env, instrucciones, mensajes }) {
+  if (!env.OPENAI_API_KEY) throw new Error("Falta el secreto OPENAI_API_KEY en el Worker");
   const r = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
