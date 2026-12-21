@@ -11,14 +11,7 @@
   --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --gutter:clamp(16px,4vw,56px); --maxw:1280px; --ease:cubic-bezier(.16,1,.3,1);
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#0F0E0B; --paper-2:#191711; --ink:#F2EEE5; --ink-2:#A9A294; --ink-3:#6E675A;
-    --line:#2B2822; --pico:#F2A03D; --pico-text:#F2A03D; --on-pico:#17150F; --card:#17150F; --pico-inv:#A85608;
-    color-scheme:dark;
-  }
+  color-scheme:only light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px}

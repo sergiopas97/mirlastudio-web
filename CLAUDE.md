@@ -30,4 +30,4 @@ Web de una página en HTML estático, sin compilación. Se publica con GitHub Pa
 - Mensaje: "webs de todo tipo"; las reservas online son solo un ejemplo más.
 - Contacto: formulario con Web3Forms (envía a hola@mirlastudio.es; la access key es pública), más email e Instagram. Clientes fundadores: sin pedir reseña ni permiso a cambio del descuento.
 - Aviso legal: titular Sergio Pastor Castellón, NIF y solo "Murcia" como localidad.
-- La web debe verse bien en móvil (sin scroll horizontal) y en modo oscuro.
+- La web debe verse bien en móvil (sin scroll horizontal). Solo tiene los colores originales (crema): no hay modo oscuro, aunque el móvil o el ordenador lo tengan activado.
