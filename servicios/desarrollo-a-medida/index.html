@@ -191,8 +191,10 @@ html.is-splash .splash.out{transform:translateY(-100%); border-radius:0 0 50% 50
   function ready(){ if (done) return; done = true; cbs.forEach(function(f){ try{ f(); }catch(e){} }); cbs = []; }
   var show = false;
   try {
-    show = !sessionStorage.getItem('mirla-splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (show) sessionStorage.setItem('mirla-splash', '1');
+    var now = Date.now(), last = +localStorage.getItem('mirla-splash') || 0;
+    var interna = document.referrer && new URL(document.referrer).host === location.host;
+    show = !interna && now - last > 864e5 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    localStorage.setItem('mirla-splash', String(now));
   } catch(e) {}
   if (!show){ done = true; return; }
   d.classList.add('is-splash');
