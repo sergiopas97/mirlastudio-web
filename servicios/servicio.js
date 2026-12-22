@@ -4,10 +4,6 @@
   var finePointer = window.matchMedia('(pointer: fine)').matches;
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 
-  /* Oferta de fundador: se oculta sola después del 13/12/2026 */
-  if (new Date() > new Date('2026-12-13T23:59:59+01:00')){
-    document.querySelectorAll('[data-fundador]').forEach(function(el){ el.hidden = true; });
-  }
 
   var menuBtn = document.getElementById('menuBtn'), mobileNav = document.getElementById('mobileNav');
   if (menuBtn && mobileNav){
