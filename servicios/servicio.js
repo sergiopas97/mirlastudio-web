@@ -117,7 +117,8 @@
     });
   });
 
-  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  (window.onMirlaReady || function(f){ f(); })(function(){ tl.play(); });
   tl.from('.site-header', { y: -22, opacity: 0, duration: .8 })
     .from('.hero-title .line > span', { yPercent: 115, rotate: 3, duration: 1.3, stagger: .1 }, '-=.5')
     .from('.lead, .cta-row > *', { y: 22, opacity: 0, duration: .9, stagger: .06 }, '-=.95')
