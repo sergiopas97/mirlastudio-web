@@ -314,16 +314,6 @@ section{scroll-margin-top:84px}
 .contact-orb{position:absolute; z-index:-1; width:min(58vw,600px); aspect-ratio:1; border-radius:50%; right:-13%; top:-28%; border:1px solid color-mix(in srgb, var(--on-pico) 22%, transparent)}
 .contact-orb::after{content:""; position:absolute; inset:18%; border-radius:50%; border:1px solid color-mix(in srgb, var(--on-pico) 16%, transparent)}
 
-.founder{margin-block:clamp(40px,6vw,72px) 0; border:1px solid var(--line); border-radius:clamp(18px,3vw,28px); padding:clamp(24px,4vw,48px); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:center; background:var(--card)}
-@media (max-width: 880px){ .founder{grid-template-columns:1fr} }
-.founder h2{font-size:clamp(1.9rem,4.4vw,3.4rem); line-height:1; letter-spacing:-.04em; margin-top:1rem}
-.founder p{color:var(--ink-2); margin-top:.9rem; max-width:52ch}
-.founder ul{list-style:none; margin:0; padding:0; display:grid; gap:.7rem}
-.founder li{display:grid; grid-template-columns:auto 1fr; gap:.7rem; align-items:baseline}
-.founder li::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--pico); transform:translateY(-1px)}
-.founder .deadline{font-family:var(--f-mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin-top:1.1rem}
-.founder-price{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-2); display:block; margin-top:.25rem; white-space:nowrap}
-.pack:hover .founder-price{color:inherit; opacity:.8}
 .pack-cta{text-decoration:none; font-size:clamp(1.05rem,1.8vw,1.45rem)}
 .pack-cta .arr{display:inline-block; transition:transform .45s var(--ease)}
 .pack:hover .pack-cta .arr{transform:translateX(4px)}
@@ -401,7 +391,6 @@ section{scroll-margin-top:84px}
           <a class="nav-all" href="/servicios/">Ver todos los servicios</a>
         </div></div>
       </div>
-      <a href="#fundadores">Oferta</a>
       <a href="/como-trabajamos/">Cómo trabajamos</a>
       <a href="/contacto/">Contacto</a>
     </nav>
@@ -414,7 +403,6 @@ section{scroll-margin-top:84px}
   <nav class="mobile-nav" id="mobileNav" hidden aria-label="Menú móvil">
     <a href="/servicios/">Servicios</a>
     <div class="mobile-sub"><a href="/servicios/diseno-web/">Diseño de páginas web</a><a href="/servicios/tienda-online/">Tienda online</a><a href="/servicios/desarrollo-a-medida/">Software a medida</a><a href="/servicios/ficha-de-google/">Ficha de Google</a><a href="/servicios/mantenimiento-web/">Mantenimiento web</a><a href="/servicios/gestion-ficha-google/">Gestión de la ficha de Google</a><a href="/servicios/seo-local/">SEO local</a><a href="/servicios/redes-sociales/">Redes sociales</a></div>
-    <a href="#fundadores">Oferta de fundador</a>
     <a href="/como-trabajamos/">Cómo trabajamos</a>
     <a href="/contacto/">Contacto</a>
   </nav>
@@ -450,19 +438,6 @@ section{scroll-margin-top:84px}
       </div></div>
     </div>
 
-    <section class="founder" id="fundadores" aria-labelledby="founderTitle">
-      <div>
-        <p class="kicker">Oferta de lanzamiento</p>
-        <h2 id="founderTitle">Clientes fundadores: <em>25 % de descuento.</em></h2>
-        <p>Con motivo de su apertura, Mirla Studio ofrece a sus cinco primeros clientes un 25 % de descuento en cualquier servicio contratado.</p>
-        <p class="deadline">5 plazas · hasta el 13 de diciembre de 2026</p>
-      </div>
-      <ul>
-        <li><span>25 % en cualquier proyecto y en los tres primeros meses de los servicios mensuales.</span></li>
-        <li><span>Forma de pago habitual: 50 % al inicio del proyecto y 50 % a la entrega.</span></li>
-      </ul>
-    </section>
-
     <section class="packs" id="paquetes">
       <div class="sec-head">
         <p class="kicker">Proyectos web</p>
@@ -472,12 +447,12 @@ section{scroll-margin-top:84px}
         <li class="pack">
           <div class="pack-head"><a class="pack-name pack-link" href="/servicios/diseno-web/">Web corporativa</a></div>
           <p class="pack-desc">Desde una landing page hasta una web completa con todas las secciones que requiera tu negocio. Adaptada a móvil, con formulario de contacto y analítica configurada.</p>
-          <a class="pack-price pack-cta" href="#contacto">Pedir presupuesto <span class="arr">→</span><span class="founder-price">Fundador: −25 %</span></a>
+          <a class="pack-price pack-cta" href="#contacto">Pedir presupuesto <span class="arr">→</span></a>
         </li>
         <li class="pack">
           <div class="pack-head"><a class="pack-name pack-link" href="/servicios/tienda-online/">Tienda online</a></div>
           <p class="pack-desc">Tienda preparada para vender: catálogo, carrito, pasarela de pago y gestión de envíos. Incluye formación para que administres tus productos con autonomía.</p>
-          <a class="pack-price pack-cta" href="#contacto">Pedir presupuesto <span class="arr">→</span><span class="founder-price">Fundador: −25 %</span></a>
+          <a class="pack-price pack-cta" href="#contacto">Pedir presupuesto <span class="arr">→</span></a>
         </li>
         <li class="pack">
           <div class="pack-head"><a class="pack-name pack-link" href="/servicios/ficha-de-google/">Ficha de Google</a></div>
@@ -789,7 +764,6 @@ section{scroll-margin-top:84px}
     gsap.fromTo(el, { xPercent: i % 2 ? 4 : -4 }, { xPercent: 0, ease: 'none',
       scrollTrigger: { trigger: el, start: 'top bottom', end: 'center 58%', scrub: 1 } });
   });
-  gsap.from('.founder', { y: 30, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.founder', start: 'top 88%' } });
   gsap.from('.combo', { y: 30, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.combo', start: 'top 88%' } });
   gsap.from('.step', { y: 28, opacity: 0, duration: .9, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
 
